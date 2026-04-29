@@ -1,0 +1,16 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("../data/flood_ml_dataset.csv")
+
+df["tanggal"] = pd.to_datetime(df["tanggal"])
+
+# Trend
+df.groupby("tanggal")["tinggi_air"].mean().plot(figsize=(10,5))
+plt.title("Trend Tinggi Air Jakarta")
+plt.show()
+
+# Distribusi label
+df["banjir_hplus1"].value_counts().plot(kind="bar")
+plt.title("Distribusi Flood Risk")
+plt.show()
